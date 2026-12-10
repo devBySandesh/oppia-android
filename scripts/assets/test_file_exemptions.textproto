@@ -439,6 +439,10 @@ test_file_exemption {
   test_file_not_required: true
 }
 test_file_exemption {
+  exempted_file_path: "app/src/main/java/org/oppia/android/app/devoptions/RouteToImageRenderingTestListener.kt"
+  test_file_not_required: true
+}
+test_file_exemption {
   exempted_file_path: "app/src/main/java/org/oppia/android/app/devoptions/RouteToMarkChaptersCompletedListener.kt"
   test_file_not_required: true
 }
@@ -532,6 +536,16 @@ test_file_exemption {
    exempted_file_path: "app/src/main/java/org/oppia/android/app/devoptions/featureflags/testing/FeatureFlagsTestActivity.kt"
    test_file_not_required: true
  }
+test_file_exemption {
+  # Exercised by ImageRenderingActivityTest.
+  exempted_file_path: "app/src/main/java/org/oppia/android/app/devoptions/imagerendering/ImageRenderingActivityPresenter.kt"
+  test_file_not_required: true
+}
+test_file_exemption {
+  # Exercised by ImageRenderingFragmentTest.
+  exempted_file_path: "app/src/main/java/org/oppia/android/app/devoptions/imagerendering/ImageRenderingFragmentPresenter.kt"
+  test_file_not_required: true
+}
 test_file_exemption {
    exempted_file_path: "app/src/main/java/org/oppia/android/app/devoptions/platformparameters/PlatformParametersActivityPresenter.kt"
    test_file_not_required: true
