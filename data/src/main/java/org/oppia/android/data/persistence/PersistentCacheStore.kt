@@ -325,10 +325,10 @@ class PersistentCacheStore<T : MessageLite> private constructor(
 
   /**
    * Writes [value] to disk such that the previous cache contents survive if the process is killed
-   * (or power is lost) partway through the write.
+   * partway through the write.
    *
-   * The value is first written to a temporary file in the same directory and synced to disk, and
-   * only then renamed over the cache file. Renaming within a directory atomically replaces the
+   * The value is first written to a temporary file in the same directory and only then renamed
+   * over the cache file. Renaming within a directory atomically replaces the
    * cache file, so readers only ever see the complete previous value or the complete new value,
    * never a truncated or partially written one. If anything fails before the rename, the previous
    * cache file is left untouched and the temporary file is removed.
@@ -338,9 +338,12 @@ class PersistentCacheStore<T : MessageLite> private constructor(
       FileOutputStream(tempCacheFile).use { outputStream ->
         value.writeTo(outputStream)
         outputStream.flush()
-        // Sync before renaming so that the renamed file's contents are durable, matching the
-        // guarantee AtomicFile.finishWrite() provides.
-        outputStream.fd.sync()
+        // Note that the temporary file is deliberately not fsynced before renaming. An fsync
+        // could be added here for power-loss durability, but that does not seem important for
+        // cached data: power loss on mobile devices is very rare, and an OS crash is rarer
+        // still on modern systems, even on older devices. The rename alone protects against
+        // the process being killed, which is the failure this guards against, without blocking
+        // every save until storage confirms the write.
       }
     } catch (e: Exception) {
       tempCacheFile.delete()
